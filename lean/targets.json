@@ -24,6 +24,30 @@
           "value": "该猜想询问，在允许一个探测器漏报的情况下，有限三正则图是否至少需要在四分之三的顶点上设置探测器才能识别故障位置。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonempty vertices ensure a positive denominator. Distinctness excludes diagonal pairs. Equality at the bound is allowed, and graphs without a code satisfy the conditional statement vacuously.",
+        "correspondence": {
+          "conclusion": "Every admissible S has cardinality divided by the number of vertices at least three quarters. This is a lower bound on the minimum whenever an admissible S exists.",
+          "correspondence": "The two finite-set definitions formalize the neighborhood and code predicates. The final implication universally binds S and compares the exact rational ratio in the source direction.",
+          "definitions": "Section 1 gives closed neighborhoods and closed detectors. Definitions 1 and 3 and Theorem 2.1 give two-domination and the disjunction of directed differences. Section 2 names the lowest density DET:IC%(G).",
+          "hypotheses": "The vertex type is finite and nonempty, the graph is simple and undirected and regular of degree three, and S satisfies both closed-detector conditions.",
+          "reviewer": "site-review-9RGv6M75RPyRFYnekMUhEiBg-pFJS3fHX0eXuOHi72M",
+          "scope": "The preprint’s finite cubic conjecture is the positive proposition. The separate connected TrureTuring negation supplies a counterexample to this general statement.",
+          "source_statement": "Conjecture 1 in section 4.2.2, printed and PDF page 9 of arXiv:2208.06052v1, proposes a universal lower bound of three quarters on the minimum DET:IC density in cubic graphs."
+        },
+        "dependencies": "The source dependencies are section 1, Definitions 1 and 3, Theorem 2.1 with its density convention, and Conjecture 1. The target imports Mathlib graph and rational arithmetic modules.",
+        "domains": "Variables range over vertices of any nonempty finite simple undirected cubic graph and finite subsets of that vertex set. Rational numbers express the finite density.",
+        "evidence": {
+          "audit_sha256": "55514470abfae7472d126a57562f16dcbcc67de91515c524605d5acede7d2f84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6cb83a28e175498f89c3a3cf03e96304687379d8d441abf24f187783ddd65b92"
+        },
+        "nonvacuity": "The finite examples on page 9 contain admissible codes. When a code exists, the finitely many possible codes give an attained minimum to which the bound applies.",
+        "preparer": "site-publication-e5223caefd0f85d8f049010055fc87b1ab75acc0",
+        "reviewer": "site-review-9RGv6M75RPyRFYnekMUhEiBg-pFJS3fHX0eXuOHi72M",
+        "source_sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb",
+        "target_digest": "0bb6f852df68e9d83fcd13201ac498071510080785a7379a506350270760df7e"
+      },
       "source": {
         "authors": [
           "Devin C. Jean",
@@ -35,7 +59,7 @@
         "revision": "e5223caefd0f85d8f049010055fc87b1ab75acc0",
         "sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0bb6f852df68e9d83fcd13201ac498071510080785a7379a506350270760df7e"
     }
   }
