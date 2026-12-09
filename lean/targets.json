@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-214917-12EE-JeanSeoCubicErrorDetectingCodeDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether every error-detecting identifying code $S$ in a nonempty finite cubic graph $G$ satisfies\n$$\n\\frac{|S|}{|V(G)|} \\ge \\frac{3}{4}.\n$$\nEquivalently, if $G$ admits such a code, is its minimum code density $\\operatorname{DET{:}IC\\%}(G)$ at least $3/4$?",
+          "title": "Jean–Seo Conjecture 1 on Error-Detecting Identifying Code Density in Finite Cubic Graphs",
+          "value": "The conjecture asks whether locating a vertex despite one possible false negative requires detectors on at least three quarters of the vertices of any finite cubic graph that admits such a code."
+        },
+        "zh": {
+          "statement": "问任意非空有限三正则图 $G$ 中的每个检错识别码 $S$ 是否都满足\n$$\n\\frac{|S|}{|V(G)|} \\ge \\frac{3}{4}.\n$$\n等价地，若 $G$ 存在检错识别码，其最小码密度 $\\operatorname{DET{:}IC\\%}(G)$ 是否至少为 $3/4$？",
+          "title": "Jean–Seo 猜想 1：有限三正则图的检错识别码密度",
+          "value": "该猜想询问，在允许一个探测器漏报的情况下，有限三正则图是否至少需要在四分之三的顶点上设置探测器才能识别故障位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Devin C. Jean",
+          "Suk J. Seo"
+        ],
+        "locator": "§4.2.2, Conjecture 1, printed and PDF p. 9.",
+        "path": "README.md",
+        "prior_credit": "Jean and Seo posed Conjecture 1 in the 2022 preprint. The pinned TrureTuring declaration refutes the lower bound with a connected 50-vertex cubic graph that admits a 36-vertex code.",
+        "revision": "e5223caefd0f85d8f049010055fc87b1ab75acc0",
+        "sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb"
+      },
+      "state": "preparing",
+      "target_digest": "0bb6f852df68e9d83fcd13201ac498071510080785a7379a506350270760df7e"
+    }
+  }
 }
