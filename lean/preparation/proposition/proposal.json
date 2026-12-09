@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine whether every error-detecting identifying code $S$ in a nonempty finite cubic graph $G$ satisfies",
+      "id": "finite-graph-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    Nonempty V → G.IsRegularOfDegree 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ is simple and undirected, with degree $3$ at every vertex.",
+      "id": "simple-undirected-cubic",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    Nonempty V → G.IsRegularOfDegree 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex $v$, let $N(v)$ be its open neighborhood and put $N_S[v]=(N(v)\\cup\\{v\\})\\cap S$ for $S\\subseteq V(G)$.",
+      "id": "closed-detector-neighborhood",
+      "lean_fragment": "def jeanSeoClosedDominators {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) (v : V) : Finset V :=\n  (G.neighborFinset v ∪ {v}) ∩ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Every vertex $v$ satisfies $|N_S[v]|\\ge 2$.",
+      "id": "two-domination",
+      "lean_fragment": "  (∀ v, 2 ≤ (jeanSeoClosedDominators G S v).card) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every pair of distinct vertices $u,v$, at least one of the inequalities $|N_S[u]\\setminus N_S[v]|\\ge 2$ and $|N_S[v]\\setminus N_S[u]|\\ge 2$ holds.",
+      "id": "directed-two-separation",
+      "lean_fragment": "    ∀ u v, u ≠ v →\n      2 ≤ (jeanSeoClosedDominators G S u \\ jeanSeoClosedDominators G S v).card ∨\n        2 ≤ (jeanSeoClosedDominators G S v \\ jeanSeoClosedDominators G S u).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether every error-detecting identifying code $S$ in a nonempty finite cubic graph $G$ satisfies\n$$\n\\frac{|S|}{|V(G)|} \\ge \\frac{3}{4}.\n$$\nEquivalently, if $G$ admits such a code, is its minimum code density $\\operatorname{DET{:}IC\\%}(G)$ at least $3/4$?",
+      "id": "density-lower-bound",
+      "lean_fragment": "      ∀ S : Finset V, jeanSeoIsDETIC G S → (3 : ℚ) / 4 ≤ (S.card : ℚ) / Fintype.card V",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5223caefd0f85d8f049010055fc87b1ab75acc0",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the proposed density lower bound for every admissible code by using the paper’s characterization in terms of closed neighborhoods and directed separation.",
+      "credit": "Devin C. Jean and Suk J. Seo posed Conjecture 1 in arXiv:2208.06052v1. Their Theorem 2.1 adapts the characterization credited to Suk J. Seo and Peter J. Slater. The pinned TrureTuring declaration supplies the subsequent formal refutation.",
+      "motivation": "An error-detecting identifying code locates a vertex even with one possible false negative. The conjecture asks how many detectors this requires in a finite cubic graph.",
+      "statement": "Determine whether every error-detecting identifying code $S$ in a nonempty finite cubic graph $G$ satisfies\n$$\n\\frac{|S|}{|V(G)|} \\ge \\frac{3}{4}.\n$$\nEquivalently, if $G$ admits such a code, is its minimum code density $\\operatorname{DET{:}IC\\%}(G)$ at least $3/4$?",
+      "title": "Jean–Seo Conjecture 1 on Error-Detecting Identifying Code Density in Finite Cubic Graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标依据论文用闭邻域和有向差集刻画的检错识别码条件，将最小密度下界写成每个合格码均须满足的不等式。",
+      "credit": "Devin C. Jean 和 Suk J. Seo 在 arXiv:2208.06052v1 提出猜想 1。定理 2.1 采用 Suk J. Seo 与 Peter J. Slater 关于分离集的刻画。固定的 TrureTuring 声明给出后续形式化否证。",
+      "motivation": "检错识别码允许一个探测器漏报，仍可识别目标顶点。这个猜想询问有限三正则图为此至少需要多少探测器。",
+      "statement": "问任意非空有限三正则图 $G$ 中的每个检错识别码 $S$ 是否都满足\n$$\n\\frac{|S|}{|V(G)|} \\ge \\frac{3}{4}.\n$$\n等价地，若 $G$ 存在检错识别码，其最小码密度 $\\operatorname{DET{:}IC\\%}(G)$ 是否至少为 $3/4$？",
+      "title": "Jean–Seo 猜想 1：有限三正则图的检错识别码密度"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-214917-12EE-JeanSeoCubicErrorDetectingCodeDensity",
+  "review_scope": {
+    "boundary_cases": "Nonempty vertices ensure a positive denominator. Distinctness excludes diagonal pairs. Equality at the bound is allowed, and graphs without a code satisfy the conditional statement vacuously.",
+    "correspondence": {
+      "conclusion": "Every admissible S has cardinality divided by the number of vertices at least three quarters. This is a lower bound on the minimum whenever an admissible S exists.",
+      "correspondence": "The two finite-set definitions formalize the neighborhood and code predicates. The final implication universally binds S and compares the exact rational ratio in the source direction.",
+      "definitions": "Section 1 gives closed neighborhoods and closed detectors. Definitions 1 and 3 and Theorem 2.1 give two-domination and the disjunction of directed differences. Section 2 names the lowest density DET:IC%(G).",
+      "hypotheses": "The vertex type is finite and nonempty, the graph is simple and undirected and regular of degree three, and S satisfies both closed-detector conditions.",
+      "reviewer": "site-review-9RGv6M75RPyRFYnekMUhEiBg-pFJS3fHX0eXuOHi72M",
+      "scope": "The preprint’s finite cubic conjecture is the positive proposition. The separate connected TrureTuring negation supplies a counterexample to this general statement.",
+      "source_statement": "Conjecture 1 in section 4.2.2, printed and PDF page 9 of arXiv:2208.06052v1, proposes a universal lower bound of three quarters on the minimum DET:IC density in cubic graphs."
+    },
+    "dependencies": "The source dependencies are section 1, Definitions 1 and 3, Theorem 2.1 with its density convention, and Conjecture 1. The target imports Mathlib graph and rational arithmetic modules.",
+    "domains": "Variables range over vertices of any nonempty finite simple undirected cubic graph and finite subsets of that vertex set. Rational numbers express the finite density.",
+    "nonvacuity": "The finite examples on page 9 contain admissible codes. When a code exists, the finitely many possible codes give an attained minimum to which the bound applies.",
+    "preparer": "site-publication-e5223caefd0f85d8f049010055fc87b1ab75acc0",
+    "reviewer": "site-review-9RGv6M75RPyRFYnekMUhEiBg-pFJS3fHX0eXuOHi72M",
+    "source_sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb",
+    "target_digest": "0bb6f852df68e9d83fcd13201ac498071510080785a7379a506350270760df7e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Devin C. Jean",
+      "Suk J. Seo"
+    ],
+    "locator": "§4.2.2, Conjecture 1, printed and PDF p. 9.",
+    "path": "README.md",
+    "prior_credit": "Jean and Seo posed Conjecture 1 in the 2022 preprint. The pinned TrureTuring declaration refutes the lower bound with a connected 50-vertex cubic graph that admits a 36-vertex code.",
+    "revision": "e5223caefd0f85d8f049010055fc87b1ab75acc0",
+    "sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb"
+  },
+  "source_digest": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb",
+  "sources": {
+    "README.md": {
+      "sha256": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Algebra.Order.Ring.Rat\n\n/-- The detectors in the closed neighborhood of a vertex. -/\ndef jeanSeoClosedDominators {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) (v : V) : Finset V :=\n  (G.neighborFinset v ∪ {v}) ∩ S\n\n/-- Jean and Seo, Theorem 2.1 (arXiv:2208.06052v1). -/\ndef jeanSeoIsDETIC {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : Prop :=\n  (∀ v, 2 ≤ (jeanSeoClosedDominators G S v).card) ∧\n    ∀ u v, u ≠ v →\n      2 ≤ (jeanSeoClosedDominators G S u \\ jeanSeoClosedDominators G S v).card ∨\n        2 ≤ (jeanSeoClosedDominators G S v \\ jeanSeoClosedDominators G S u).card\n\n/-- Jean and Seo, Conjecture 1 (arXiv:2208.06052v1), for finite cubic graphs. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    Nonempty V → G.IsRegularOfDegree 3 →\n      ∀ S : Finset V, jeanSeoIsDETIC G S → (3 : ℚ) / 4 ≤ (S.card : ℚ) / Fintype.card V\n",
+    "state": "preparing",
+    "target_digest": "0bb6f852df68e9d83fcd13201ac498071510080785a7379a506350270760df7e"
+  },
+  "target_id": "proposition"
+}
