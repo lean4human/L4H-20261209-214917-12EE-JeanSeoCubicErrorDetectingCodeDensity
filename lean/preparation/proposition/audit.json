@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The premise excludes the empty graph and gives a positive denominator. Disconnected nonempty graphs are included.",
+      "clause": "finite-graph-domain",
+      "conclusion": "The lower bound applies to all eligible graphs and codes in that domain, with the cardinality of V in the denominator.",
+      "definitions": "Fintype V presents a finite vertex set, and Nonempty V supplies a vertex. V(G) in the manuscript corresponds to V.",
+      "dependencies": "The paper introduces the finite density convention on page 3 and uses finite orders in section 4.2.2. The target uses finite Lean types.",
+      "hypotheses": "The finite nonempty graph domain makes the denominator a positive cardinality. Decidable equality and adjacency present the finite graph in Lean.",
+      "nonvacuity": "The finite cubic examples at density three quarters on paper page 9 witness an inhabited family of graph and code pairs.",
+      "quantifiers": "The outer universal binders range over vertex types V and graphs G on V. Nonempty V is a premise before the code is quantified.",
+      "scope_and_credit": "Jean and Seo posed the bound in Conjecture 1. The finite nonempty reading follows from their density convention and their finite-order discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected regular graphs are in scope. The implication over detector sets holds vacuously on graphs without a code.",
+      "clause": "simple-undirected-cubic",
+      "conclusion": "For each simple undirected cubic graph in the domain, the asserted inequality applies to every admissible detector set.",
+      "definitions": "SimpleGraph V represents an undirected graph with symmetric irreflexive adjacency. Regularity fixes the degree uniformly at three.",
+      "dependencies": "Section 1 describes undirected graphs and section 4.2 discusses cubic graphs. Lean uses SimpleGraph and IsRegularOfDegree for these notions.",
+      "hypotheses": "The outer premises specify a nonempty finite graph. Each detector set also has to satisfy the separate jeanSeoIsDETIC premise.",
+      "nonvacuity": "The finite cubic examples on page 9 admit codes. The separate TrureTuring witness also satisfies cubicity and has an admissible code.",
+      "quantifiers": "Every vertex of the universally quantified graph has degree three, as expressed by the predicate IsRegularOfDegree 3.",
+      "scope_and_credit": "Cubicity is part of Jean and Seo’s conjecture. The connectedness premise belongs to the separately credited later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If v is a detector it is counted once by set union. The empty detector set yields empty closed-detector neighborhoods.",
+      "clause": "closed-detector-neighborhood",
+      "conclusion": "Membership in jeanSeoClosedDominators G S v means membership in S and either adjacency to v or equality with v.",
+      "definitions": "G.neighborFinset v is the open neighborhood. Union with the singleton v closes it and intersection with S selects the detectors.",
+      "dependencies": "Section 1, page 1 defines the open neighborhood, closed neighborhood and closed detectors. Lean uses standard Finset operations.",
+      "hypotheses": "The type Finset V ensures that every detector lies in V(G). Decidability permits the finite neighborhood and set operations.",
+      "nonvacuity": "The definition admits detectors adjacent to v as well as a detector at v, because the union contains both parts of the neighborhood.",
+      "quantifiers": "For each vertex v and candidate detector set S the definition assigns the finite set of detectors in the closed neighborhood.",
+      "scope_and_credit": "The definition follows the notation in Jean and Seo’s section 1 and is used in both conjuncts of their code characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly two detectors suffice for this condition. Zero or one fails it, and the cubic graph can also have three or four.",
+      "clause": "two-domination",
+      "conclusion": "The Lean inequality allows every cardinality of at least two and implements the paper’s phrase at least 2-dominated.",
+      "definitions": "The cardinality counts distinct detectors in the closed neighborhood and is compared to the natural number two.",
+      "dependencies": "Definition 1 and the paragraph above Theorem 2.1 explain the passage from exactly k domination to at least k domination.",
+      "hypotheses": "The condition is required for the same detector set S as directed separation. Both conditions occur in jeanSeoIsDETIC.",
+      "nonvacuity": "The DET:IC example in Figure 2(b) illustrates that every vertex can have at least two closed-neighborhood detectors.",
+      "quantifiers": "The first conjunct imposes the cardinality condition on every vertex v, including vertices that are themselves detectors.",
+      "scope_and_credit": "This is the first condition in Jean and Seo’s Theorem 2.1, credited there to the separating-set characterization of Seo and Slater.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes self-pairs. Equal detector sets fail separation, and a pair with one exclusive detector on each side also fails.",
+      "clause": "directed-two-separation",
+      "conclusion": "At least one directed difference must contain at least two detectors. Both differences may satisfy the bound.",
+      "definitions": "The two terms count the directed finite-set differences of the closed-detector sets, one in each direction.",
+      "dependencies": "Definition 3 gives the directed disjunction and Theorem 2.1 applies it with k equal to two to all distinct vertex pairs.",
+      "hypotheses": "The vertex pair must be distinct and the condition is used jointly with two-domination for the same candidate S.",
+      "nonvacuity": "Figure 2(b) and its discussion give actual pairs separated by two detectors on the same side of a directed difference.",
+      "quantifiers": "The second conjunct ranges over every u and v with u different from v. Exchanging u and v exchanges the disjuncts.",
+      "scope_and_credit": "Jean and Seo’s Theorem 2.1 adapts the characterization of Seo and Slater. The directed form models a possible false negative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at three quarters is included. For graphs without admissible codes the universal implication is vacuous.",
+      "clause": "density-lower-bound",
+      "conclusion": "The paper requires the density to be at least three quarters. The Lean comparison places three quarters on the left of less than or equal to.",
+      "definitions": "S.card and Fintype.card V are interpreted as rationals in the ratio. The paper’s DET:IC%(G) denotes the minimum of these fractions.",
+      "dependencies": "The density convention on page 3 and Conjecture 1 on page 9 determine the ratio and direction. Rational division represents finite ratios exactly.",
+      "hypotheses": "The inequality applies to a finite graph with positive vertex count and every code satisfying both conditions of Theorem 2.1.",
+      "nonvacuity": "When a code exists the finite family of codes attains a minimum. A lower bound on that minimum holds exactly when it holds for every code.",
+      "quantifiers": "After fixing a nonempty finite cubic graph, the target quantifies over every S and requires the same bound whenever S is a DET:IC.",
+      "scope_and_credit": "Jean and Seo posed the lower bound in the preprint. The pinned TrureTuring result later refutes it via a connected finite cubic witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6cb83a28e175498f89c3a3cf03e96304687379d8d441abf24f187783ddd65b92",
+  "repository": "lean4human/L4H-20261209-214917-12EE-JeanSeoCubicErrorDetectingCodeDensity",
+  "reviewer_operation": "site-review-9RGv6M75RPyRFYnekMUhEiBg-pFJS3fHX0eXuOHi72M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript states the finite nonempty cubic domain, defines closed detectors, gives both conjuncts from Theorem 2.1, and states the universal density inequality. The six anchors cover these obligations and the equivalence to the minimum-density formulation in section 1, section 2, and Conjecture 1 on page 9. The connected refutation belongs to later solution evidence.",
+  "source_digest": "42daf69f58c4781c906c0d3c8ccb8ddbca1cc702b373c4fc38ce18dcf11381cb",
+  "target_id": "proposition"
+}
